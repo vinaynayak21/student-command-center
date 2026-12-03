@@ -1,0 +1,44 @@
+:root {
+  /* Core Palette: Deep Navy, Midnight Black, Electric Blue, Violet, Cyan */
+  --bg-midnight: #030612;
+  --bg-navy: #070d22;
+  --bg-surface: rgba(13, 21, 46, 0.64);
+  --bg-surface-strong: rgba(11, 18, 40, 0.86);
+  --bg-surface-hover: rgba(24, 38, 82, 0.68);
+  --bg-inset: rgba(5, 10, 26, 0.58);
+
+  --accent-blue: #3b82f6;
+  --accent-electric: #60a5fa;
+  --accent-violet: #8b5cf6;
+  --accent-cyan: #06b6d4;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --border-glass: rgba(148, 163, 184, 0.16);
+  --border-glow: rgba(96, 165, 250, 0.42);
+
+  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 55%, #06b6d4 100%);
+  --gradient-subtle: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(139, 92, 246, 0.16));
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-glass: 0 20px 50px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-glow: 0 0 28px rgba(59, 130, 246, 0.25);
+
+  --sidebar-width: 272px;
+  --topbar-height: 70px;
+  --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}

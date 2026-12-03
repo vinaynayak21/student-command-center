@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Command Center AI — Discover. Learn. Build. Grow. Succeed.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- 4K UHD Futuristic Background + Dark Overlay + Particle Layer -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-image"></div>
+    <div class="bg-overlay"></div>
+    <div class="bg-auroras"></div>
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <defs>
+                <linearGradient id="sccGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3b82f6" />
+                  <stop offset="50%" stop-color="#8b5cf6" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#sccGrad)" fill-opacity="0.2" stroke="url(#sccGrad)" stroke-width="1.8" />
+              <path d="M18 8L26 13V23L18 28L10 23V13L18 8Z" stroke="url(#sccGrad)" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="18" cy="18" r="3.2" fill="#06b6d4" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">STUDENT COMMAND</span>
+            <span class="brand-sub">CENTER AI</span>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="close-sidebar-btn" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <div class="sidebar-tagline">Discover · Learn · Build · Grow · Succeed</div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-label">Command</div>
+          <button class="nav-item active" data-route="dashboard">
+            <span class="nav-icon" data-icon="layout-dashboard"></span>
+            <span>Command Center</span>
+          </button>
+          <button class="nav-item" data-route="ai-studio">
+            <span class="nav-icon" data-icon="sparkles"></span>
+            <span>AI Career Studio</span>
+            <span class="nav-badge nav-badge-ai">6 AI</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">7 Core Pillars</div>
+          <button class="nav-item" data-route="discover">
+            <span class="nav-icon" data-icon="compass"></span>
+            <span>1. Discover</span>
+          </button>
+          <button class="nav-item" data-route="learn">
+            <span class="nav-icon" data-icon="book-open"></span>
+            <span>2. Learn &amp; Upskill</span>
+          </button>
+          <button class="nav-item" data-route="opportunities">
+            <span class="nav-icon" data-icon="trophy"></span>
+            <span>3. Opportunities</span>
+          </button>
+          <button class="nav-item" data-route="roadmap">
+            <span class="nav-icon" data-icon="map"></span>
+            <span>4. Career Roadmap</span>
+          </button>
+          <button class="nav-item" data-route="jobs">
+            <span class="nav-icon" data-icon="briefcase"></span>
+            <span>5. Internships &amp; Jobs</span>
+          </button>
+          <button class="nav-item" data-route="showcase">
+            <span class="nav-icon" data-icon="layers"></span>
+            <span>6. Build &amp; Showcase</span>
+          </button>
+          <button class="nav-item" data-route="profile">
+            <span class="nav-icon" data-icon="user-check"></span>
+            <span>7. Identity &amp; Profile</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="readiness-mini glass-inset">
+          <div class="readiness-mini-top">
+            <span>Career Readiness</span>
+            <strong id="sidebar-readiness-pct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebar-readiness-bar" style="width: 0%"></div>
+          </div>
+          <div class="readiness-mini-sub" id="sidebar-target-role">Target: AI/ML Engineer</div>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn btn-ghost btn-sm" id="open-settings-btn" title="Configure AI &amp; Data">
+            <span data-icon="settings"></span> Settings
+          </button>
+          <button class="btn btn-ghost btn-sm" id="reset-demo-btn" title="Reset Demo Data">
+            <span data-icon="rotate-ccw"></span> Reset
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="open-sidebar-btn" aria-label="Open navigation">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="search-box" role="search">
+            <span class="search-icon" data-icon="search"></span>
+            <input type="search" id="global-search-input" placeholder="Search skills, courses, hackathons, jobs, projects... (Ctrl+K)" autocomplete="off" />
+            <div class="search-results-dropdown hidden" id="global-search-results"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="status-pill" id="ai-mode-pill" title="Click to configure Live AI or inspect Local Heuristic Engine">
+            <span class="pulse-dot"></span>
+            <span id="ai-mode-label">Heuristic AI</span>
+          </button>
+          <div class="sync-pill" id="sync-status-pill" title="Persistence Status">
+            <span class="sync-dot"></span>
+            <span id="sync-status-label">Syncing...</span>
+          </div>
+          <div class="notif-wrapper">
+            <button class="icon-btn" id="notif-btn" aria-label="Notifications">
+              <span data-icon="bell"></span>
+              <span class="notif-count hidden" id="notif-count">0</span>
+            </button>
+            <div class="notif-dropdown hidden" id="notif-dropdown"></div>
+          </div>
+          <button class="user-chip" id="topbar-user-chip" title="Open Professional Identity">
+            <div class="user-avatar" id="topbar-avatar">AR</div>
+            <div class="user-meta">
+              <span class="user-name" id="topbar-name">Aarav Rao</span>
+              <span class="user-role" id="topbar-role">CS Junior</span>
+            </div>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Route Content -->
+      <main class="viewport" id="viewport" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button class="icon-btn" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
